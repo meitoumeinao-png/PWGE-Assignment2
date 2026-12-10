@@ -12,6 +12,8 @@ namespace PGGE
         public static float RotationSpeed { get; set; }
         public static float MinPitch { get; set; }
         public static float MaxPitch { get; set; }
+
+        
     }
     public static class PlayerConstants
     {

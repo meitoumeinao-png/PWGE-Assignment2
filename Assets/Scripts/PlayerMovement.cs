@@ -13,6 +13,12 @@ public class PlayerMovement : MonoBehaviour
     public float mRotationSpeed = 50.0f;
     public bool mFollowCameraForward = false;
     public float mTurnRate = 10.0f;
+    public float mMaxDampening = 5.0f;
+    public float mMinDampening = 50.0f;
+    // idk if this is bad but we will see later
+    public static float defaultOrbitDistance = 4.5f;
+    public static LayerMask Obstacle = 3;
+    //default layer to get
 
 #if UNITY_ANDROID
     public FixedJoystick mJoystick;
