@@ -16,8 +16,8 @@ public class PlayerMovement : MonoBehaviour
     public float mMaxDampening = 5.0f;
     public float mMinDampening = 50.0f;
     // idk if this is bad but we will see later
-    public static float defaultOrbitDistance = 4.5f;
-    public static LayerMask Obstacle = 3;
+
+    public static LayerMask Obstacle = 4;
     //default layer to get
 
 #if UNITY_ANDROID
