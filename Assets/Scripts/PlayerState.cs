@@ -166,34 +166,37 @@ public class PlayerState_ATTACK : PlayerState
         // mAmunitionCount is 0 or if you do not press any of the
         // Fire buttons.
         // Discuss with your tutor if you find any difficulties
-        // in implementing this section.        
-        
-        // For tutor - start ---------------------------------------------//
+        // in implementing this section.
         Debug.Log("Ammo count: " + mPlayer.mAmunitionCount + ", In Magazine: " + mPlayer.mBulletsInMagazine);
-        if (mPlayer.mBulletsInMagazine == 0 && mPlayer.mAmunitionCount > 0)
-        {
-            mPlayer.mFsm.SetCurrentState((int)PlayerStateType.RELOAD);
-            return;
-        }
+
+
 
         if (mPlayer.mAmunitionCount <= 0 && mPlayer.mBulletsInMagazine <= 0)
         {
+            mPlayer.mAnimator.SetBool(mAttackName, false);
             mPlayer.mFsm.SetCurrentState((int)PlayerStateType.MOVEMENT);
-            mPlayer.NoAmmo();
+            
             return;
         }
-
+        else if (mPlayer.mBulletsInMagazine <= 0 && mPlayer.mAmunitionCount > 0)
+        {
+            mPlayer.mAnimator.SetBool(mAttackName, false);
+            mPlayer.mFsm.SetCurrentState((int)PlayerStateType.RELOAD);
+            return;
+        }
+        // 3. Fire button held -> stay in ATTACK and fire
         if (mPlayer.mAttackButtons[mAttackID])
         {
             mPlayer.mAnimator.SetBool(mAttackName, true);
             mPlayer.Fire(AttackID);
         }
-        else
+        // 4. Fire button released -> back to MOVEMENT
+        else 
         {
             mPlayer.mAnimator.SetBool(mAttackName, false);
             mPlayer.mFsm.SetCurrentState((int)PlayerStateType.MOVEMENT);
         }
-        // For tutor - end   ---------------------------------------------//
+
     }
 }
 
