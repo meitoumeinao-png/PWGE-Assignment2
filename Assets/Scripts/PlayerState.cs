@@ -184,13 +184,13 @@ public class PlayerState_ATTACK : PlayerState
             mPlayer.mFsm.SetCurrentState((int)PlayerStateType.RELOAD);
             return;
         }
-        // 3. Fire button held -> stay in ATTACK and fire
+        
         if (mPlayer.mAttackButtons[mAttackID])
         {
             mPlayer.mAnimator.SetBool(mAttackName, true);
             mPlayer.Fire(AttackID);
         }
-        // 4. Fire button released -> back to MOVEMENT
+       
         else 
         {
             mPlayer.mAnimator.SetBool(mAttackName, false);

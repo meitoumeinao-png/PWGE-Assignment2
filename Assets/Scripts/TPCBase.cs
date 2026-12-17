@@ -20,6 +20,7 @@ namespace PGGE
         protected float collisionSkin = 0.4f;   // offset from wall
          protected float sphereRadius = 0.25f;   // spherecast radius
          protected float easeSpeed = 8f;         // how fast to catch up
+        private const float MinCameraDistance = 0.1f;
 
         public Transform CameraTransform
         {
@@ -68,11 +69,9 @@ namespace PGGE
             // This should be continously updated as it is place in update for the object lifecycle
             // looking for vector representation from cam to player to normalise into current distance to use for direction checking
             
-            Vector3 currentCameraToPlayer = cam - player;
+            Vector3 currentCameraToPlayer = (cam - player);
             float currentDistance = currentCameraToPlayer.magnitude;
-            // dir is normalised for spherecast, This is basically a if statement wrapped in a variable where it checks the float of current distance that assumes cam is facing player and to guard against the 0.001f for errors.
-            //else the camera simply just moves forward Since,there is no collision
-            Vector3 dir = currentDistance > 0.0001f ? currentCameraToPlayer / currentDistance : mCameraTransform.forward;
+
             // radius is determined by simply making checking the Magnitude of the cameraToPlayer as to adjust it when the spherecast is used
             // generally,it is usually bad to implement it like this, as mPlayer and mCamera is constant.But since it will be repositioned,its
             // fine
@@ -84,13 +83,23 @@ namespace PGGE
             // hit var
             RaycastHit hit;
             // This part here is to set the base for the camera position if nothing it blocking
-            float desiredDistance = (desiredPosition - player).magnitude;
+            Vector3 playerPos = mPlayerTransform.position;
+            Vector3 toDesired = desiredPosition - playerPos;
+            float desiredDistance = toDesired.magnitude;
+            if (desiredDistance < 0.0001f)
+                return;
+
             float allowedDistance = desiredDistance;
+
+
+            // dir is normalised for spherecast, This is basically a if statement wrapped in a variable where it checks the float of current distance that assumes cam is facing player and to guard against the 0.001f for errors.
+            //else the camera simply just moves forward Since,there is no collision
+            Vector3 dir = currentDistance > 0.0001f ? currentCameraToPlayer / currentDistance : mCameraTransform.forward;
             //This part here now handles the variables for the later dampening and logic
 
             // This part here is the spherecast for unity It should be on hit it starts to dampen in and out. There is also a planned offset to stop it from colliding too much;
             // Spherecast is primarily chosen as raycast has a higher chance of overlapping the colliders between the wall and the raycast itself and cause clipping
-            int idx = LayerMask.NameToLayer("Obstacle");
+
 
 
             int obstacleMask = LayerMask.GetMask("Obstacle");
